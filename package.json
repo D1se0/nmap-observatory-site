@@ -1,0 +1,22 @@
+{
+  "name": "nmap-observatory-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Web de documentación y seguimiento de NMAP OBSERVATORY",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "motion": "^12.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "vite": "^7.0.0"
+  }
+}
