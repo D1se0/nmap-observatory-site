@@ -1,0 +1,31 @@
+name: Publicar release
+
+# Se dispara al subir un tag vX.Y.Z. Los ficheros de la release viajan en el commit etiquetado,
+# dentro de release/<tag>/ (RELEASE_NOTES.md + binarios + SHA256SUMS). No hace falta `gh` en local.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar ficheros
+        run: |
+          dir="release/${GITHUB_REF_NAME}"
+          test -f "$dir/RELEASE_NOTES.md" || { echo "Falta $dir/RELEASE_NOTES.md"; exit 1; }
+          cd "$dir" && sha256sum -c SHA256SUMS
+      - name: Crear la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dir="release/${GITHUB_REF_NAME}"
+          cd "$dir"
+          files=$(find . -maxdepth 1 -type f ! -name RELEASE_NOTES.md -printf '%f\n')
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "NMAP OBSERVATORY ${GITHUB_REF_NAME}" \
+            --notes-file RELEASE_NOTES.md $files
